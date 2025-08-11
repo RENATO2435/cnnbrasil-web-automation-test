@@ -1,0 +1,17 @@
+
+# Java/Gradle
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.properties
+*.iml
+/.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Reports
+reports/

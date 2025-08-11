@@ -1,0 +1,43 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'br.com.cnnbrasil'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    seleniumVersion = '4.21.0'
+    junitVersion = '5.10.2'
+    wdmVersion = '5.7.0'
+    ownerVersion = '1.0.12'
+    assertjVersion = '3.25.3'
+}
+
+dependencies {
+    implementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+    implementation "io.github.bonigarcia:webdrivermanager:${wdmVersion}"
+    implementation "org.aeonbits.owner:owner:${ownerVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.assertj:assertj-core:${assertjVersion}"
+}
+
+test {
+    useJUnitPlatform()
+    // Allow -Dbrowser=firefox etc.
+    systemProperties System.getProperties()
+    testLogging {
+        events "passed", "failed", "skipped"
+        exceptionFormat "full"
+    }
+}
